@@ -1,25 +1,107 @@
+/* ==========================================================
+   RESET
+   Remove os estilos padrão do navegador.
+========================================================== */
+
 * {
     margin: 0; /* remove as margens padrão do navegador */
     padding: 0; /* remove os espaçamentos internos padrão. */
-    box-sizing: border-box; /* faz com que o cálculo do tamanho dos 
-    elementos seja mais previsível. */
+    box-sizing: border-box; /* faz com que o cálculo do tamanho dos elementos seja mais previsível. */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+::selection {
+    background-color: var(--primary);
+    color: white;
+} 
+
+/* ==========================================================
+   VARIÁVEIS
+   Cores utilizadas em todo o projeto.
+========================================================== */
+:root {
+
+    --primary: #2563EB;
+    --primary-hover: #1D4ED8;
+
+    --background: #0D1117;
+
+    --surface: #1F2937;
+    --surface-dark: #111827;
+
+    --text: #FFFFFF;
+    --text-secondary: #D1D5DB;
+    --text-light: #9CA3AF;
+
+}
+
+/* ==========================================================
+   BODY
+   Configurações gerais da página.
+========================================================== */
+.logo{
+    font-size:2rem;
+    font-weight:700;
+    color:var(--text);
+    text-decoration:none;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #0D1117;
-    color: white; /* define a cor do texto como branco */
+    font-family: "Poppins", sans-serif;
+    background-color: var(--background);;
+    color: var(--text); /* define a cor do texto como branco */
 }
+
+main {
+    padding-top: 90px; /* adiciona um espaçamento no topo da página para que o conteúdo não fique escondido atrás do menu fixo */
+}
+
+/* Classe reutilizada em todas as seções */
+
+.section {
+    padding: 80px;
+}
+
+/* Títulos principais das seções */
+
+section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+}
+
+/* ==========================================================
+   HEADER / NAVEGAÇÃO
+   Estilos do menu superior.
+========================================================== */
 
 nav {
     display: flex;
     justify-content: space-between; /* alinha os itens do menu horizontalmente e distribui o espaço entre eles */
     align-items: center;
     padding: 20px 80px;
+
+    position: fixed; /* faz com que o menu fique fixo no topo da página */
+    top: 0; /* define a posição do menu no topo da página */
+    left: 0; /* define a posição do menu à esquerda da página */
+    width: 100%; /* faz com que o menu ocupe toda a largura da página */
+
+    background-color: rgba(13, 17, 23, 0.85);
+    backdrop-filter: blur(12px); /* adiciona um efeito de desfoque ao fundo do menu */
+
+    border-bottom: 1px solid var(--surface); /* adiciona uma borda inferior ao menu */
+    z-index: 1000; /* faz com que o menu fique acima de outros elementos da página */
+}
+
+nav h1 { /* Destacar a logo */
+    font-size: 2rem;
 }
 
 nav ul {
-    list-style: none; /* remove os marcadores da lista */ 
+    list-style: none; /* remove os marcadores da lista */
     display: flex; /* exibe os itens da lista em linha */
     gap: 30px; /* adiciona um espaçamento entre os itens da lista */
 }
@@ -27,59 +109,446 @@ nav ul {
 nav a {
     text-decoration: none; /* remove o sublinhado dos links */
     color: white; /* define a cor do texto como branco */
-}
-
-/*Destacar a logo*/
-nav h1 {
-    font-size: 2rem; 
-}
-
-.btn { /* Em CSS, Classes são representadas por "." */
-    background-color: #2563EB;
-    color: white;
-    text-decoration: none;
-    padding: 12px 24px;
-    border-radius: 8px;
-    font-weight: bold;
-    display: inline-block;
+    transition: color .3s;
 }
 
 nav a:hover { /* Dar um efeito quando o mouse passar nos links */
-    color: #2563EB; /* muda a cor do texto do link quando o mouse passa sobre ele */
+    color: var(--primary);
 }
 
-.btn:hover { /* Fazer o botão reagir quando o mouse passar no botão */
-    background-color: #1D4ED8; /* muda a cor de fundo do botão quando o mouse passa sobre ele */
+/* ==========================================================
+   BOTÕES
+   Botões reutilizáveis em todo o site.
+========================================================== */
+
+.btn { /* Em CSS, Classes são representadas por "." */
+    display: inline-block;
+
+    background-color: var(--primary);
+    color: white;
+    text-decoration: none;
+
+    padding: 12px 24px;
+
+    border-radius: 8px;
+
+    font-weight: bold;
+
+    transition: .3s; /* qualquer mudança acontece suavemente */
+    cursor: pointer; /* mostra a mãozinha ao passar o mouse */
 }
+
+.btn:hover { /* Fazer o botão reagir quando o mouse passar */
+    background-color: var(--primary-hover);
+    transform: scale(1.05); /* aumenta o botão em 5% */
+}
+
+.btn:active {
+    transform: scale(.98);
+}
+
+/* Botão utilizado dentro do formulário */
+form .btn {
+    width: 100%;
+    border: none;
+}
+
+/* ==========================================================
+   HERO
+   Primeira seção apresentada ao usuário.
+========================================================== */
 
 #hero {
     display: flex;
-    padding: 80px 80px;
     align-items: center;
+
     gap: 60px; /* Adiciona um espaçamento entre o texto e a img */
 }
 
+/* Conteúdo textual */
+
 .hero-content {
-    width: 50%;
+    flex: 1; /* Faz com que o conteúdo textual ocupe todo o espaço disponível */
+
     display: flex;
-    flex-direction: column; /* Faz com que os elementos dentro do contêiner sejam empilhados verticalmente */
+    flex-direction: column; /* empilha os elementos verticalmente */
+
     justify-content: center;
     align-items: flex-start;
 }
 
-.hero-image { /* .hero-image → estiliza a caixa que contém a imagem.  */
-    max-width: 650px;
-}
-.hero-image img { /* .hero-image img → estiliza a imagem que está dentro dessa caixa. */
-    width: 100%; /* Faz com que a imagem ocupe toda a largura do contêiner */
-    border-radius: 16px; /* Adiciona cantos arredondados à imagem */
-}
 .hero-content h1 {
     font-size: 3.5rem;
     margin-bottom: 20px;
 }
+
 .hero-content p {
     font-size: 1.2rem;
     line-height: 1.6;
     margin-bottom: 30px;
+}
+
+/* Estatísticas */
+
+.hero-stats {
+    display: flex;
+    gap: 50px;
+
+    margin-top: 40px;
+}
+
+.hero-stats h3 {
+    font-size: 2rem;
+    color: var(--primary);
+}
+
+.hero-stats span {
+    color: #9CA3AF;
+    font-size: .9rem;
+}
+
+/* Imagem */
+
+.hero-image { /* .hero-image → estiliza a caixa que contém a imagem. */
+    flex: 1;
+    max-width: 650px;
+}
+
+.hero-image img { /* .hero-image img → estiliza a imagem que está dentro dessa caixa. */
+    width: 100%; /* Faz com que a imagem ocupe toda a largura do contêiner */
+    border-radius: 16px; /* Adiciona cantos arredondados à imagem */
+    box-shadow: 0 20px 40px rgba(0,0,0,.35); /* Adiciona uma sombra à imagem para dar profundidade */
+    transition: .3s;
+}
+
+.hero-image img:hover {
+    transform: scale(1.02);
+}
+
+/* ==========================================================
+   BENEFÍCIOS
+   Cards com os diferenciais da academia.
+========================================================== */
+.cards {
+    display: flex;
+    gap: 30px;
+}
+
+.card {
+    background-color: #1F2937;
+
+    padding: 30px;
+
+    border-radius: 16px;
+
+    transition: .3s; /* Adiciona uma transição suave para os estilos do cartão */
+}
+
+.card h3 {
+    margin-bottom: 15px;
+}
+
+.card:hover {
+    transform: translateY(-10px); /* Move o cartão para cima quando o mouse passa sobre ele */
+    background-color: var(--primary); /* Muda a cor de fundo do cartão quando o mouse passa sobre ele */
+}
+
+/* ==========================================================
+   PLANOS
+   Cards com os planos oferecidos pela academia.
+========================================================== */
+.plans-container {
+    display: flex;
+    gap: 30px;
+}
+
+.plan {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    flex: 1; /* Faz com que todos os planos tenham o mesmo tamanho */
+
+    text-align: center;
+
+    background-color: #1F2937;
+
+    padding: 40px;
+
+    border-radius: 16px;
+
+    transition: .3s;
+}
+
+.plan:hover {
+    transform: translateY(-10px);
+}
+
+/* Destacar o nome do plano */
+
+.plan h3 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.plan h4 {
+    font-size: 2rem;
+    color: var(--primary);
+    margin: 20px 0; /* Adiciona uma margem de 20px acima e abaixo do preço */
+}
+
+.plan ul {
+    list-style: none;
+    padding: 0;
+    margin: 25px 0;
+}
+
+.plan li {
+    margin-bottom: 12px;
+}
+
+/* Plano em destaque */
+
+.featured {
+    background-color: #061544; /* Muda a cor de fundo do plano em destaque */
+    border: 3px solid var(--primary); /* Adiciona uma borda azul ao plano em destaque */
+    transform: scale(1.05); /* Aumenta o tamanho do plano em destaque em 5% */
+}
+
+/* ==========================================================
+   SOBRE
+   Cards com informações sobre a academia.
+========================================================== */
+#sobre {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 60px;
+    flex-direction: row-reverse; /* Inverte a ordem dos elementos, colocando a imagem à esquerda e o texto à direita */
+}
+
+/* Conteúdo textual */
+.sobre-content {
+    flex: 1;
+}
+
+.sobre-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+}
+
+.sobre-content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+/* Imagem */
+.sobre-image {
+    flex: 1;
+}
+
+.sobre-image img {
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, .35);
+    transition: .3s;
+}
+
+.sobre-image img:hover {
+    transform: scale(1.02);
+}
+
+
+/* ==========================================================
+   DEPOIMENTOS
+   Cards com os depoimentos dos alunos.
+========================================================== */
+.testimonials-container {
+    display: flex;
+    gap: 30px;
+}
+.testimonial {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    flex: 1; /* Faz com que todos os depoimentos tenham o mesmo tamanho */
+
+    text-align: center;
+
+    background-color: #1F2937;
+
+    padding: 40px;
+
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.25);
+    transition: .3s;
+}
+/* Dar espaçamento para os textos */
+.testimonial p {
+    margin: 20px 0;
+    line-height: 1.6;
+    color: #D1D5DB;
+}
+/* Destacar o nome do aluno */
+.testimonial span {
+    font-weight: 600;
+    color: #60A5FA;
+}
+.testimonial:hover {
+    transform: translateY(-10px);
+}
+.stars {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+/* ==========================================================
+   CONTATO
+   Formulário e informações da academia.
+========================================================== */
+.contact-container {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+
+.contact-info,
+form {
+    flex: 1;
+}
+
+.contact-info h3 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    margin-bottom: 15px;
+    line-height: 1.7;
+    color: #D1D5DB;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+input,
+textarea {
+    padding: 15px;
+    border-radius: 10px;
+    border: none;
+
+    font-family: inherit;
+    font-size: 1rem;
+
+    background-color: #1F2937;
+    color: white;
+
+    transition: .3s; /* Deixa as mudanças mais suaves */
+}
+
+input:hover,
+textarea:hover {
+    background-color: #2B3647;
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid var(--primary);
+}
+
+/* ==========================================================
+   FOOTER
+   Rodapé da página.
+========================================================== */
+
+footer {
+    padding: 40px;
+
+    text-align: center;
+
+    background-color: #111827;
+
+    border-top: 1px solid #1F2937;
+}
+
+footer h2 {
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: var(--text-light);
+    margin-bottom: 10px;
+}
+
+footer a {
+    color: var(--text);
+    text-decoration: none;
+    transition: .3s;
+}
+
+footer a:hover {
+    color: var(--primary);
+}
+
+/* ==========================================================
+   RESPONSIVIDADE
+   Ajustes para tablets e celulares.
+========================================================== */
+
+@media (max-width: 768px) {
+    nav{
+    padding:20px;
+    }
+
+    nav ul{
+    gap:15px;
+    }
+
+    #hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content {
+        width: 100%;
+        align-items: center;
+    }
+
+    .hero-image {
+        max-width: 100%;
+    }
+
+    .hero-stats {
+        flex-direction: column;
+        gap: 20px;
+    }
+    #sobre {
+    flex-direction: column;
+    text-align: center;
+    }
+    .sobre-content,
+    .sobre-image {
+    width: 100%;
+    }
+    .contact-container {
+    flex-direction: column;
+    }
+    .cards,
+    .plans-container,
+    .testimonials-container {
+    flex-direction: column;
+    }
+
+    .card,
+    .plan,
+    .testimonial {
+    width: 100%;
+    }
 }

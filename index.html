@@ -1,45 +1,335 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
+    <!-- ==========================================================
+        CONFIGURAÇÕES DA PÁGINA
+        Nesta seção ficam as configurações básicas do documento,
+        importação da fonte e do arquivo CSS.
+    =========================================================== -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="description"
+    content="FitFlow é uma academia moderna com treinos personalizados, profissionais qualificados e planos acessíveis.">
+    <meta name="author"
+    content="Eloísa Brandão">
     <title>FitFlow</title>
+
+    <!-- Importação da fonte Poppins (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Arquivo principal de estilos -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header>
-        <nav>
-            <h1>FitFlow</h1>
 
+    <!-- ==========================================================
+        HEADER
+        Cabeçalho da página contendo logo, menu de navegação
+        e botão principal.
+    =========================================================== -->
+    <header>
+         <!-- Barra de navegação principal -->
+        <nav>
+            <!-- Logo -->
+            <a href="#hero" class="logo">FitFlow</a>
+
+            <!-- Menu de navegação -->
             <ul>
                 <li><a href="#hero">Início</a></li>
+                <li><a href="#beneficios">Benefícios</a></li>
                 <li><a href="#planos">Planos</a></li>
                 <li><a href="#sobre">Sobre</a></li>
                 <li><a href="#contato">Contato</a></li>
             </ul>
 
-            <a href="#contato" class="btn">Aula Experimental</a>
+            <!-- Botão principal -->
+            <a href="#contato" class="btn">
+                Aula Experimental
+            </a>
+
         </nav>
     </header>
+
+    <!-- ==========================================================
+        CONTEÚDO PRINCIPAL
+        Todas as seções do site ficam dentro do <main>.
+    =========================================================== -->
     <main>
-        <section id="hero">
+
+        <!-- ======================================================
+            HERO
+            Primeira seção apresentada ao usuário.
+            Contém chamada principal, botão, estatísticas e imagem.
+        ======================================================= -->
+        <section id="hero" class="section">
+
+            <!-- Conteúdo textual -->
             <div class="hero-content">
                 <h1>Transforme sua rotina.</h1>
-                <p>Alcance seus objetivos com uma estrutura moderna,
-                treinos personalizados e profissionais preparados para
-                acompanhar sua evolução.</p>
-                <a href="#contato" class="btn">Aula Experimental</a>
+
+                <p>
+                    Alcance seus objetivos com uma estrutura moderna,
+                    treinos personalizados e profissionais preparados para
+                    acompanhar sua evolução.
+                </p>
+
+                <a href="#contato" class="btn">
+                    Aula Experimental
+                </a>
+
+                <!-- Estatísticas da academia -->
+                <div class="hero-stats">
+
+                    <div>
+                        <h3>+500</h3>
+                        <span>Alunos ativos</span>
+                    </div>
+
+                    <div>
+                        <h3>4.9★</h3>
+                        <span>Avaliação média</span>
+                    </div>
+
+                    <div>
+                        <h3>8 anos</h3>
+                        <span>de experiência</span>
+                    </div>
+
+                </div>
             </div>
+
+            <!-- Imagem principal -->
             <div class="hero-image">
+
                 <img src="assets/images/hero.jpg" alt="Pessoa treinando na academia">
+
             </div>
         </section>
-        <section id="beneficios"></section>
-        <section id="planos"></section>
-        <section id="sobre"></section>
-        <section id="depoimentos"></section>
-        <section id="contato"></section>
+
+        <!-- ======================================================
+            BENEFÍCIOS
+            Destaques que mostram os diferenciais da academia.
+        ======================================================= -->
+        <section id="beneficios" class="section">
+            <h2>Por que escolher a FitFlow?</h2>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>Treinos Personalizados</h3>
+                    <p>
+                        Planos adaptados aos seus objetivos e nível de experiência.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Equipamentos Modernos</h3>
+                    <p>
+                        Estrutura completa para treinos de força, cardio e funcional.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Acompanhamento Profissional</h3>
+                    <p>
+                        Equipe preparada para orientar sua evolução com segurança.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================
+            PLANOS
+            Planos oferecidos pela academia.
+            O plano Pro recebe uma classe extra para destaque.
+        ======================================================= -->
+        <section id="planos" class="section">
+            <h2>Escolha seu plano</h2>
+
+            <div class="plans-container">
+                <div class="plan">
+                    <h3>Basic</h3>
+                    <h4>R$ 99/mês</h4>
+
+                    <ul>
+                        <li>Acesso à musculação</li>
+                        <li>Avaliação física</li>
+                        <li>Treino personalizado</li>
+                    </ul>
+
+                    <a href="#" class="btn">
+                        Assinar
+                    </a>
+                </div>
+
+                <!-- Possui duas classes:
+                     plan -> estilo base
+                     featured -> destaque visual -->
+                <div class="plan featured">
+                    <h3>Pro</h3>
+                    <h4>R$ 149/mês</h4>
+                    <ul>
+                        <li>✔ Tudo do Basic</li>
+                        <li>✔ Aulas em grupo</li>
+                        <li>✔ Suporte nutricional</li>
+                    </ul>
+                    <a href="#" class="btn">
+                        Assinar
+                    </a>
+                </div>
+
+                <div class="plan">
+                    <h3>Premium</h3>
+                    <h4>R$ 199/mês</h4>
+                    <ul>
+                        <li>✔ Tudo do Pro</li>
+                        <li>✔ Personal Trainer</li>
+                        <li>✔ Área VIP</li>
+                    </ul>
+                
+                    <a href="#" class="btn">Assinar</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================
+            SOBRE
+            Contará a história da academia.
+        ======================================================= -->
+        <section id="sobre" class="section">
+            <div class="sobre-content">
+                <h2>Sobre a FitFlow</h2>
+
+                <p>
+                    Há mais de 8 anos ajudando pessoas a alcançarem seus objetivos através
+                    de treinos personalizados, estrutura moderna e acompanhamento profissional.
+                </p>
+
+                <p>
+                    Nossa missão é oferecer um ambiente acolhedor, tecnologia de ponta e
+                    profissionais qualificados para que cada aluno evolua no seu próprio ritmo.
+                </p>
+
+                <a href="#planos" class="btn">Conheça nossos planos</a>
+            </div>
+
+            <div class="sobre-image">
+                <img src="assets/images/sobre.jpg"
+                    alt="Interior da academia FitFlow">
+            </div>
+        </section> 
+
+        <!-- ======================================================
+            DEPOIMENTOS
+            Avaliações e experiências de alunos.
+        ======================================================= -->
+        <section id="depoimentos" class="section">
+            <h2>O que nossos alunos dizem</h2>
+            <div class="testimonials-container">
+                <!-- Depoimento 1 -->
+                <div class="testimonial">
+                    <div class="stars">
+                         ⭐⭐⭐⭐⭐
+                    </div>
+                    <p>
+                        "A FitFlow mudou minha vida! Os treinos são desafiadores e os profissionais são incríveis."
+                    </p>
+                    <span>- João Silva</span>
+                </div>
+                <!-- Depoimento 2 -->
+                <div class="testimonial">
+                    <div class="stars">
+                         ⭐⭐⭐⭐⭐
+                    </div>
+                    <p>
+                        "Adoro a variedade de aulas e a atenção que recebo dos instrutores. Recomendo!"
+                    </p>
+                    <span>- Maria Oliveira</span>
+                </div>
+                <!-- Depoimento 3 -->
+                <div class="testimonial">
+                    <div class="stars">
+                         ⭐⭐⭐⭐⭐
+                    </div>
+                    <p>
+                        "A estrutura da academia é excelente e o ambiente é muito motivador."
+                    </p>
+                    <span>- Carlos Pereira</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================
+            CONTATO
+            Formulário, endereço e redes sociais.
+        ======================================================= -->
+        <section id="contato" class="section">
+         <h2>Entre em contato</h2>
+
+         <div class="contact-container">
+
+            <!-- Informações -->
+            <div class="contact-info">
+            <h3>Vamos conversar?</h3>
+
+            <p>
+                Agende sua aula experimental e comece hoje mesmo sua jornada
+                rumo a uma vida mais saudável.
+            </p>
+
+            <p>📍 São Paulo - SP</p>
+            <p>📞 (11) 99999-9999</p>
+            <p>📧 contato@fitflow.com</p>
+
+            </div>
+
+                <!-- Formulário -->
+                <form action="#">
+
+                    <input
+                        type="text"
+                        placeholder="Seu nome"
+                        required>
+
+                    <input
+                        type="email"
+                        placeholder="Seu e-mail"
+                        required>
+
+                    <textarea
+                        rows="5"
+                        placeholder="Sua mensagem"></textarea>
+
+                    <button type="submit" class="btn">
+                        Enviar mensagem
+                    </button>
+                </form>
+            </div>
+        </section>
     </main>
-    <footer></footer>
+
+    <!-- ==========================================================
+        FOOTER
+        Rodapé da página.
+    =========================================================== -->
+    <footer>
+        <!-- Nome da academia -->
+        <h2>FitFlow</h2>
+
+        <!-- Slogan -->
+        <p>
+            Transformando vidas através do movimento.
+        </p>
+
+        <!-- Direitos autorais -->
+        <p>
+            © 2026 FitFlow. Todos os direitos reservados.
+        </p>
+    </footer>
+
 </body>
 </html>
